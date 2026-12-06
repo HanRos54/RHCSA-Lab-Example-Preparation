@@ -1,0 +1,35 @@
+Container Configuration Podman
+
+useradd russ
+passwd russ
+
+loginctl list-users
+loginctl enable-linger russ
+
+mkdir -p /opt/out/ /opt/send
+chwon russ:russ /opt/out /opt/send
+chmod 777 /opt/out /opt/send
+
+ssh russ@localhost
+
+podman login registry.redhat.io
+
+podman pull ${images_tag}
+podman images
+podman run -d --name ubicon -p 8089:8089 -v /opt/out:/opt/in:Z -v /opt/send:/opt/receive:Z ${image_tag}
+podman ps
+podman ps -a
+podman logs ${container_id}
+podman rm -f ${container_id}
+podman run -dit --name ubicon -p 8089:8089 -v /opt/out:/opt/in:Z -v /opt/send:/opt/receive:Z ${image_tag}
+
+mkdir -p ~/.config/systemd/user
+mkdir -p ~/.config/systemd/user
+pwd
+podman generate systemd --name ubicon --new --files
+ls
+systemctl --user daemon-reload
+systemctl --user status container-ubicon.service
+systemctl --user enable --now container-ubicon.service
+
+ps -faux | grep russ

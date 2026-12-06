@@ -1,0 +1,22 @@
+Create swap partition
+
+lsblk
+
+fdisk /dev/${new_disk}
+n
+Last sector +512M
+p
+t
+82
+
+
+mkswap /dev/${new_disk}
+copy UUID
+
+vi /etc/fstab
+${UUID} none swap defaults 0 0
+blkid
+findmnt --verify
+free -h
+swapon -a
+free -h

@@ -1,0 +1,8 @@
+Enable Recommended Tuning Profile
+
+systemctl status tuned
+tuned-adm list
+tuned-adm active
+tuned-adm recommend
+tuned-adm profile virtual-guest
+tuned-adm active

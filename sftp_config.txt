@@ -1,0 +1,29 @@
+SFTP Management
+
+1. Install OpenSSH Server
+2. sudo systemctl start sshd && sudo systemctl enable sshd (start and enable ssh service)
+3. create sftp group (Optional)
+4. sudo useradd -m -g ${group_existing} -s /sbin/nologin(for prevents SSH login for this user, allowing only SFTP access) ${new_user}(Add a new user, and assigning them to the SFTP group and restricting shell access)
+5. sudo passwd ${username_ready}
+6. Configuration SSH for SFTP
+   sudo vi /etc/ssh/sshd_config
+   - Locate the line
+     Subsystem sftp /usr/libexec/openssh/sftp-server (Uncomment if necessary)
+
+   - Append the following at the end of the line to restrict users to a chroot jail:
+     Match Group sftpusers
+      ChrootDirectory /home/%u
+      ForceCommand internal-sftp
+      AllowTcpForwarding no
+      X11Forwarding no
+7. set correct permissions
+   sudo chmod 755 /home/sftpuser (change for owner all read and execute for group and other)
+   sudo chown root:root(username:group) /home/sftpuser (for parent sftpuser)
+
+   To allow file uploads, create a writable subdirectory within the user's home:
+   sudo mkdir /home/sftpuser/uploads
+   sudo chown sftpuser:sftpusers /home/sftpuser/uploads
+8. sudo systemctl restart sshd (restart sshd)
+9. Test SFTP Access
+   sftp ${username}@${server_ip}
+

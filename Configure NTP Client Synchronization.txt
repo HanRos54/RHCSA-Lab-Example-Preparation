@@ -1,0 +1,15 @@
+Configure NTP Client Synchronization
+
+systemctl status chronyd
+
+chronyc sources
+vim /etc/chrony.conf
+
+systemctl restart chronyd
+
+add new line
+server time.google.com iburst
+
+timedatectl
+timedatectl set-ntp true
+

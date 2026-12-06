@@ -1,0 +1,11 @@
+Create User Script to Execute at Login
+vim search_bash.sh
+
+#!/bin/bash
+grep "bash" /etc/passwd >> bash-users.txt
+chmod +x search_bash.sh
+
+vim ~/.bash_profile
+
+add new line
+/home/jane/search_bash.sh

@@ -1,0 +1,9 @@
+At job
+
+su - ${user}
+at 21:30
+echo "testing execute at 1 complete" >> /home/${user}/practice.log
+ctrl + d
+atq
+pwd
+ls

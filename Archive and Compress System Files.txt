@@ -1,0 +1,6 @@
+Archive and Compress System Files
+
+tar -cvzpf /root/backup.tar.gz /var/tmp
+
+tar -tzf /root/backup.tar.gz
+

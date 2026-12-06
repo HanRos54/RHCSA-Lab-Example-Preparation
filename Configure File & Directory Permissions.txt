@@ -1,0 +1,26 @@
+Configure File & Directory Permissions
+
+rwx 4 2 1 = 7
+ugo (user, group others)
+ugo 777 666
+ugo 400
+ugo 500
+
+echo $((666 - 400)) = 266
+echo $((777 - 500)) = 277
+
+default permissions - umask = actual permissions
+default permissions - actual permissions = umask
+
+vim /home/${user}/.bashrc
+
+added new line
+umask 277
+
+source ~/.bashrc
+. /home/${user}/.bashrc
+umask
+
+touch file1.txt
+mkdir testdir1
+ls
