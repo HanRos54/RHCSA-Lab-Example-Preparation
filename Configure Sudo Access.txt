@@ -1,0 +1,14 @@
+Configure Sudo Access
+
+useradd jane
+passwd jane
+
+usermod -aG wheel jane
+lid -g wheel
+
+visudo
+add line 
+jane ALL=(ALL) ALL
+
+#set without passord
+%admins ALL=(ALL) NOPASSWD: ALL 

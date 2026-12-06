@@ -1,0 +1,35 @@
+RHCSA
+
+Linux Command 1
+cal (show calendar)
+cal ${year}
+cal ${month} ${year}
+clear (clear screen)
+date (show date & time)
+whoami (user loogin info)
+history (show all previous command)
+man ${command}
+info ${command}
+${command} --help
+whatis ${command}
+touch ${file_name} (create empty files)
+cat ${name_file} (show file field)
+cat > ${name_file} (ctrl + d (stop parse write to file))
+mkdir ${name_directory} 
+pwd (check where visit directory)
+cd (change directory)
+cp (copy file one to another location)
+mv (move file one to another location)
+
+Linux Command 2
+ls (check file & directory)
+rm (remove file or directory not empty using -r or -f)
+rmdir (remove empty directory)
+ln ${file_name} (create linking file)
+unlink ${file_name} (unlink file)
+head -${first line count} (see field file on top to bottom)
+tail -${last line count} (see field on bottom to top)
+wc -l ${name file} (count line in file)
+wc -w ${name file} (count word in file)
+wc -c ${name file} (count character in file)
+grep ${pattern} (search file directory with specific pattern)

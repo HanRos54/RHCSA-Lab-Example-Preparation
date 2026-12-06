@@ -1,0 +1,9 @@
+Flatpak Configuration
+
+dnf install -y flatpak
+
+flatpak --version
+flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+flatpak remotes
+flatpak remote-add --if-not-exists rhel https://flatpaks.redhat.io/rhel-flatpakrepo
+rpm -q flatpak

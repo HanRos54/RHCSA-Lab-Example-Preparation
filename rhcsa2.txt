@@ -1,0 +1,47 @@
+Disk Quotas & Access List
+fdisk -l check disk in filesystem
+df -h (check filesystem in mounted or not running)
+mount ${name filesystem} ${path}
+vi /etc/fstab (register mount fixed)
+
+volume & printer management
+mount ${name filesystem} ${path}
+unmount ${name filesystem} ${path}
+
+scheduling & process administrator
+at ${time} exem at now + 5(hours/minutes/days/months/years) exit ctrl + d (scheduling jobs running once)
+atq (show list jobs after run at command)
+atrm ${job_id} (remove scheduling jobs)
+crontab -e(added or delete task) -l(list)  ${minutes, hours, day in months, month of the years, day of the weeks} (execute schedule command repeatly)
+ps -a(all) -u(user) -x(execute) (show proses)
+
+
+Backup and Restore
+- file backup
+tar cvf ${destination_path} or tar tvf ${destination_path} for backup
+tar xvf ${destination_path} for restore
+cpio used for to copy file from one place to another
+ls | cpio -ovcf -O backup
+cpio -itvf -I backup
+cpio -icvf -I backup	(restore)
+
+- filesystem backup
+
+SELINUX (Security-Enhanced Linux)
+in redhat 3 modes(Enforcing (default), Passive, and Disabled)
+getenforce (get selinux modes)
+/etc/sysconfig/selinux(main configuration file for selinux)
+
+Remote connection
+ssh ${user}@${ip_address}
+
+FTP Server
+vsftpd
+rpm -q vsftpd*(checking package installed or not)
+rpm -ivh ${package_name}.rpm (install package)
+sudo dnf install ftp (client)
+sudo dnf install vsftpd (server)
+useradd ${username}
+passwd ${password}
+
+
