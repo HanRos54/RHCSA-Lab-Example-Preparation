@@ -1,0 +1,24 @@
+groupadd -g 3500 admins
+
+groupadd users
+
+
+useradd -g admins -G users -u 3455 harry
+
+useradd -G admins,users -u 3456 natasha
+
+which nologin
+
+useradd -s /sbin/nologin sarah
+
+useradd -m -G admins bruce
+
+for user in harry natasha sarah bruce; do echo "password" | passwd --stdin "$user"; done
+
+su - harry
+su - sarah
+su - bruce
+
+id harry
+id natasha
+id bruce

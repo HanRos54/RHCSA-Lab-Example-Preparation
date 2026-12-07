@@ -1,0 +1,28 @@
+dnf repolist
+
+cd /etc/yum.repos.d
+
+ls
+
+dnf config-manager --add-repo http://example.repo1.com/rhel9_10/BaseOs
+or
+dnf config-manager --add-repo=http://example.repo1.com/rhel9_10/AppStream
+
+dnf config-manager --add-repo file:///repo/AppStream
+
+cat repo.example.repo1.comrhel9_10BaseOs
+
+or register repo with new file
+touch new_repo
+
+vi new_repo
+
+[name_for_repo]
+name=name_for_repo
+baseurl=http://example.url_repo1.com/rhel9_10
+enabled=1
+gpgcheck=1
+
+esc && :wq
+
+dnf install nginx or dnf update for test

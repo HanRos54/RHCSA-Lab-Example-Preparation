@@ -1,0 +1,13 @@
+mkdir -p /groups/admins
+mkdir -p /groups/users
+
+ls -ld /groups/admins
+chgrp admins /groups/admins
+chown :users /groups/users
+
+chmod 770 /groups/admins
+
+chmod g+s /groups/admins (inherit to group file in directory)
+chmod g+s /groups/users
+or
+chmod 2770 /groups/admins
